@@ -28,7 +28,7 @@ public class Classroom {
     private String subject;
 
     @Column(nullable = false, unique = true, length = 8)
-    private Long classCode;
+    private String classCode;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;

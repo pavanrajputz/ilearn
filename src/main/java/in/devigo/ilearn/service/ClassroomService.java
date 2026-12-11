@@ -24,9 +24,9 @@ public class ClassroomService {
             ClassroomRequest request
     ){
         Classroom classroom = Classroom.builder()
-                .name(request.getName())
-                .description(request.getDescription())
-                .subject(request.getSubject())
+                .name(request.name())
+                .description(request.description())
+                .subject(request.subject())
                 .build();
 
         Classroom saved = repo.save(classroom);
@@ -56,9 +56,9 @@ public class ClassroomService {
 
         Classroom classroom = findClassroomById(id);
 
-        classroom.setName(request.getName());
-        classroom.setDescription(request.getDescription());
-        classroom.setSubject(request.getSubject());
+        classroom.setName(request.name());
+        classroom.setDescription(request.description());
+        classroom.setSubject(request.subject());
 
         return mapToResponse(classroom);
     }
@@ -99,14 +99,14 @@ public class ClassroomService {
     private ClassroomResponse mapToResponse(
             Classroom classroom) {
 
-        return ClassroomResponse.builder()
-                .id(classroom.getId())
-                .name(classroom.getName())
-                .description(classroom.getDescription())
-                .subject(classroom.getSubject())
-                .classCode(classroom.getClassCode())
-                .createdAt(classroom.getCreatedAt())
-                .build();
+        return new ClassroomResponse(
+                classroom.getId(),
+                classroom.getName(),
+                classroom.getDescription(),
+                classroom.getSubject(),
+                classroom.getClassCode(),
+                classroom.getCreatedAt()
+        );
     }
 
 }

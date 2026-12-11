@@ -4,17 +4,11 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
-public class ClassroomResponse {
-
-    private Long id;
-    private String name;
-    private String description;
-    private String subject;
-    private Long classCode;
-    private LocalDateTime createdAt;
-}
+public record ClassroomResponse(
+        Long id,
+        String name,
+        String description,
+        String subject,
+        String classCode,
+        LocalDateTime createdAt
+) { }
