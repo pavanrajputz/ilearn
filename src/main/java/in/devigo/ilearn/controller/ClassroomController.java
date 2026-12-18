@@ -5,7 +5,6 @@ import in.devigo.ilearn.dto.ClassroomResponse;
 import in.devigo.ilearn.service.ClassroomService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

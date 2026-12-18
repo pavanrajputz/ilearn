@@ -26,6 +26,7 @@ public class ClassroomService {
         Classroom classroom = Classroom.builder()
                 .name(request.name())
                 .description(request.description())
+                .classCode(generateUniqueClassCode())
                 .subject(request.subject())
                 .build();
 
