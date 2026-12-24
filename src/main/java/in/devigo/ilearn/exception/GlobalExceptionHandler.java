@@ -29,6 +29,40 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(DuplicateResourceFound.class)
+    public ProblemDetail handleDuplicateResource(
+            DuplicateResourceFound ex
+    ){
+        var problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                ex.getMessage()
+        );
+
+        problem.setTitle("Resource conflict");
+        problem.setProperty(
+                "errorCode",
+                "DUPLICATE_RESOURCE"
+        );
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidRequest.class)
+    public ProblemDetail handleInvalidRequest(
+            InvalidRequest ex
+    ){
+        var problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage()
+        );
+
+        problem.setTitle("Invalid Request");
+        problem.setProperty(
+                "errorCode",
+                "INVALID_REQUEST"
+        );
+        return problem;
+    }
+
     //to validate the requests
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(
