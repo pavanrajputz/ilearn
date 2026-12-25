@@ -46,6 +46,8 @@ public class JwtServiceTest {
 
         jwtService =
                 new JwtService(encoder, properties);
+
+        jwtDecoder = decoder;
     }
 
     @Test
